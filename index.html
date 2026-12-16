@@ -58,6 +58,25 @@ aside.right h2{font-size:19px}aside.right>p{color:var(--muted);font-size:13px;ma
 .pack{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;width:100%;text-align:left}
 .pack:hover{border-color:var(--lime)}
 nav.bottom{display:none}
+.artwork{display:none;margin-top:20px;border:1px solid #3a3a34;border-radius:22px;overflow:hidden;background:#101010}
+.artwork.show{display:block}
+.arttop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.arttop .fn{font-weight:800;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arttop .lbl{letter-spacing:2px;font-size:12px;color:var(--lime);font-weight:900}
+.arttop .dim{color:var(--muted);font-size:13px}
+.artstage{background-image:radial-gradient(#33332e 1.2px,transparent 1.2px);background-size:22px 22px;background-color:#0d0d0c;display:grid;place-items:center;min-height:420px;padding:24px;overflow:auto}
+#artCanvas{max-width:100%;box-shadow:0 18px 50px rgba(0,0,0,.55);border-radius:6px;background:repeating-conic-gradient(#e5e5e5 0 25%,#fff 0 50%) 0 0/24px 24px}
+.artbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap;background:#141413}
+.artbar button{background:#242422;border:1px solid #3a3a34;border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px}
+.artbar button:hover{border-color:var(--lime)}
+.artbar .sep{width:1px;height:24px;background:#3a3a34;margin:0 4px}
+.artbar .zoom{min-width:64px;text-align:center;font-weight:900}
+.artbar .spacer{flex:1}
+.artbar .export{background:var(--lime);color:#172006;border:none}
+.vela{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:900}
+.actionsmenu{display:none;gap:8px;padding:0 14px 14px;background:#141413;flex-wrap:wrap}
+.actionsmenu.show{display:flex}
+.actionsmenu button{background:#1e1e1c;border:1px solid #3a3a34;border-radius:10px;padding:9px 13px;font-size:13px}
 .tracebox{max-width:640px}
 .tracehead{display:flex;justify-content:space-between;align-items:start;gap:16px}
 .filechip{display:flex;gap:12px;align-items:center;background:#101010;border:1px solid var(--line);border-radius:14px;padding:12px;margin:18px 0}
@@ -131,6 +150,27 @@ nav.bottom{display:none}
    <p style="color:var(--muted);margin-top:10px;line-height:1.6">Project created. Press <b style="color:#fff">Run Garment Extraction</b> below to export your clean PNG.</p>
   </div></div>
  </section>
+ <section class="artwork" id="artworkPanel">
+  <div class="arttop"><span class="fn" id="artFile">artwork.png</span><span class="lbl">ARTWORK PREVIEW</span><span class="dim" id="artDim">— × —</span></div>
+  <div class="artstage"><canvas id="artCanvas" width="720" height="720"></canvas></div>
+  <div class="artbar">
+   <button id="artPreviewBtn">👁 Preview</button><span class="sep"></span>
+   <button id="artUndo" title="Undo">↩</button><button id="artRedo" title="Redo">↪</button><span class="sep"></span>
+   <button id="zoomOut">−</button><span class="zoom" id="zoomPct">100%</span><button id="zoomIn">+</button>
+   <button id="artFit">Fit</button><span class="sep"></span>
+   <button id="artActions">Actions ⌄</button>
+   <span class="spacer"></span>
+   <span class="vela">EXPORTATION · VELA PRO</span>
+   <button id="artCredits">⚡ <span id="artCreditN">12</span></button>
+   <button id="artUpload">⇪ Upload</button>
+   <button class="export" id="artExport">Export PNG</button>
+  </div>
+  <div class="actionsmenu" id="actionsMenu">
+   <button data-act="rotL">⟲ Rotate left</button><button data-act="rotR">⟳ Rotate right</button>
+   <button data-act="flipH">⇋ Flip horizontal</button><button data-act="flipV">⇵ Flip vertical</button>
+   <button data-act="reset">Reset view</button>
+  </div>
+ </section>
 </main>
 <aside class="right" id="designs">
  <h2>Featured Designs</h2><p>Sample designs made with WaveCraft.</p>
@@ -193,7 +233,7 @@ function selectTool(id){current=id;document.querySelectorAll('.tool').forEach(b=
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)selectTool(b.dataset.tool)});
 function loadFile(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{img=im;uploadedName=f.name;uploadedURL=url;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none';
- $('actionText').textContent='Loaded '+f.name+' ('+im.naturalWidth+'×'+im.naturalHeight+'). Press Run Tool.';
+ showArt(); $('actionText').textContent='Loaded '+f.name+' ('+im.naturalWidth+'×'+im.naturalHeight+'). Press Run Tool.';
  if(current==='garment'){ $('traceFile').textContent=f.name; $('traceThumb').src=url;
   $('traceSize').textContent=im.naturalWidth+'×'+im.naturalHeight+' · '+(f.size/1024).toFixed(0)+' KB';
   if(!$('projectName').value.trim())$('projectName').value='Untitled Design';
@@ -206,7 +246,7 @@ $('createProject').onclick=()=>{const name=$('projectName').value.trim()||'Untit
  $('projectPanel').classList.add('show');closeTrace();
  $('actionTitle').textContent='Garment Trace — '+name;
  $('actionText').textContent='Project ready ('+mode+'). Press Run Garment Extraction to export.';
- $('projectPanel').scrollIntoView({behavior:'smooth',block:'center'});};
+ showArt(); $('projectPanel').scrollIntoView({behavior:'smooth',block:'center'});};
 $('traceModal').addEventListener('click',e=>{if(e.target.id==='traceModal')closeTrace()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTrace()});
 $('browse').onclick=()=>$('file').click();
@@ -215,7 +255,7 @@ $('file').onchange=e=>loadFile(e.target.files[0]);
 ['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop')loadFile(e.dataTransfer.files[0])}));
 function canvasFrom(s){const c=document.createElement('canvas');c.width=img.naturalWidth*s;c.height=img.naturalHeight*s;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c}
 function setResult(url,name){resultURL=url;resultName=name;const d=$('downloadBtn');d.disabled=false;d.style.opacity=1;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none'}
-function spend(n){if(credits<n){alert('Not enough credits bai. Buy more credits first.');return false}credits-=n;$('creditN').textContent=credits;return true}
+function spend(n){if(credits<n){alert('Not enough credits bai. Buy more credits first.');return false}credits-=n;$('creditN').textContent=credits;const ac=$('artCreditN');if(ac)ac.textContent=credits;return true}
 $('makeLogo').onclick=()=>{const name=($('logoText').value||'KRAKEN').toUpperCase().slice(0,18);if(!spend(8))return;
  const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,'#12263a');g.addColorStop(1,'#0b1512');x.fillStyle=g;x.fillRect(0,0,1024,1024);
@@ -242,5 +282,46 @@ $('runBtn').onclick=()=>{if(current==='logo-studio'){$('makeLogo').click();retur
 $('downloadBtn').onclick=()=>{if(!resultURL)return;const a=document.createElement('a');a.href=resultURL;a.download=resultName;a.click()};
 $('clearBtn').onclick=()=>{img=null;resultURL=null;$('preview').style.display='none';$('dropText').style.display='block';$('file').value='';const d=$('downloadBtn');d.disabled=true;d.style.opacity=.45};
 document.querySelectorAll('.pack').forEach(p=>p.onclick=()=>{credits+=+p.dataset.add;$('creditN').textContent=credits;$('buyModal').classList.remove('show');alert('Credits added to this browser workspace (demo).')});
+
+/* Artwork preview canvas */
+let art={zoom:1,rot:0,flipH:1,flipV:1}, artHist=[], artFuture=[];
+function artState(){return JSON.stringify(art)}
+function drawArt(){
+ if(!img)return; const c=$('artCanvas'),x=c.getContext('2d');
+ const fit=Math.min(760/img.naturalWidth,560/img.naturalHeight,1);
+ const w=Math.round(img.naturalWidth*fit*art.zoom),h=Math.round(img.naturalHeight*fit*art.zoom);
+ const swap=art.rot%180!==0;
+ c.width=swap?h:w;c.height=swap?w:h;
+ x.clearRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);
+ x.rotate(art.rot*Math.PI/180);x.scale(art.flipH,art.flipV);
+ x.drawImage(img,-w/2,-h/2,w,h);x.restore();
+ $('zoomPct').textContent=Math.round(art.zoom*100)+'%';
+ $('artDim').textContent=img.naturalWidth+' × '+img.naturalHeight+' px';
+}
+function showArt(){ if(!img)return; $('artworkPanel').classList.add('show');
+ $('artFile').textContent=uploadedName||'artwork.png'; $('artCreditN').textContent=credits; drawArt(); }
+function pushHist(){artHist.push(artState());if(artHist.length>40)artHist.shift();artFuture=[]}
+$('zoomIn').onclick=()=>{pushHist();art.zoom=Math.min(4,art.zoom*1.25);drawArt()};
+$('zoomOut').onclick=()=>{pushHist();art.zoom=Math.max(.1,art.zoom/1.25);drawArt()};
+$('artFit').onclick=()=>{pushHist();art.zoom=1;drawArt()};
+$('artUndo').onclick=()=>{if(!artHist.length)return;artFuture.push(artState());art=JSON.parse(artHist.pop());drawArt()};
+$('artRedo').onclick=()=>{if(!artFuture.length)return;artHist.push(artState());art=JSON.parse(artFuture.pop());drawArt()};
+$('artPreviewBtn').onclick=()=>{$('artworkPanel').scrollIntoView({behavior:'smooth',block:'center'});drawArt()};
+$('artActions').onclick=()=>$('actionsMenu').classList.toggle('show');
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{pushHist();const a=b.dataset.act;
+ if(a==='rotL')art.rot=(art.rot-90+360)%360; if(a==='rotR')art.rot=(art.rot+90)%360;
+ if(a==='flipH')art.flipH*=-1; if(a==='flipV')art.flipV*=-1;
+ if(a==='reset')art={zoom:1,rot:0,flipH:1,flipV:1}; drawArt();});
+$('artUpload').onclick=()=>$('file').click();
+$('artCredits').onclick=()=>$('buyModal').classList.add('show');
+$('artExport').onclick=()=>{ if(!img){alert('Upload an image first bai.');return}
+ /* export at full resolution with current rotation/flips (zoom is view-only) */
+ const swap=art.rot%180!==0,c=document.createElement('canvas');
+ c.width=swap?img.naturalHeight:img.naturalWidth;c.height=swap?img.naturalWidth:img.naturalHeight;
+ const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(art.rot*Math.PI/180);
+ x.scale(art.flipH,art.flipV);x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');
+ a.download=(uploadedName||'artwork').replace(/\.[^.]+$/,'')+'-wavecraft.png';a.click(); };
+
 selectTool('garment');
 </script></body></html>
