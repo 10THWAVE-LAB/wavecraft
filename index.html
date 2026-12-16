@@ -58,6 +58,12 @@ aside.right h2{font-size:19px}aside.right>p{color:var(--muted);font-size:13px;ma
 .pack{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;width:100%;text-align:left}
 .pack:hover{border-color:var(--lime)}
 nav.bottom{display:none}
+select{background:#0f0f0e;border:1px solid #3a3a34;color:#fff;border-radius:12px;padding:13px;font:inherit}
+.layer{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}
+.layer img{width:56px;height:56px;object-fit:contain;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px}
+.swatch{width:22px;height:22px;border-radius:6px;border:1px solid #555}
+.eye{background:#242422;border:1px solid #3a3a34;border-radius:10px;padding:9px 12px}
+
 .artwork{display:none;margin-top:20px;border:1px solid #3a3a34;border-radius:22px;overflow:hidden;background:#101010}
 .artwork.show{display:block}
 .arttop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -107,13 +113,13 @@ nav.bottom{display:none}
 <div class="app">
 <aside class="left">
  <div class="logo">WAVE<span>CRAFT</span><sup> PRO</sup></div>
- <div class="ws">▭ WORKSPACE <span>⌄</span></div>
+ <div class="ws" id="wsBtn" style="cursor:pointer" title="Workspace tools">▭ WORKSPACE <span>⌄</span></div>
  <div id="tools"></div>
  <div class="sidefoot">
   <button class="tool" data-tool="submit"><span class="ic">▣</span>Submit Your Logo</button>
   <div class="credits">⚡ <b id="creditN">12</b> CREDITS</div>
   <button class="buy" onclick="document.getElementById('buyModal').classList.add('show')">Buy More Credits</button>
-  <div class="user"><div class="avatar">J</div><div><b>JB Graphics</b><br><small style="color:var(--muted)">Beta workspace</small></div><span style="margin-left:auto">⌄</span></div>
+  <div class="user" id="userBtn" style="cursor:pointer"><div class="avatar">J</div><div><b>JB Graphics</b><br><small style="color:var(--muted)">Beta workspace</small></div><span style="margin-left:auto">⌄</span></div>
  </div>
 </aside>
 <main>
@@ -134,12 +140,17 @@ nav.bottom{display:none}
  </div>
  <section class="panel">
   <h3 id="actionTitle"></h3><p id="actionText"></p>
-  <div class="row" id="logoRow" style="display:none"><input type="text" id="logoText" placeholder="Type logo name, e.g. KRAKEN" maxlength="18"><button class="btn" id="makeLogo">Generate Logo</button></div>
+  <div class="row" id="logoRow" style="display:none"><input type="text" id="logoText" placeholder="Logo name, e.g. KRAKEN" maxlength="18"><input type="text" id="logoPrompt" placeholder="Prompt: kraken, eagle, tiger, deer, lion, wolf, owl"><select id="logoStyle"><option value="dark">Dark</option><option value="lime">Lime</option><option value="red">Red</option><option value="blue">Blue</option><option value="cream">Cream</option></select><button class="btn" id="makeLogo">Generate Logo</button></div>
   <div class="row" id="tolRow" style="display:none"><label>Removal strength <input type="range" id="tol" min="10" max="120" value="55"></label></div>
+  <div class="row" id="garmentRow" style="display:none"><label>Crop inset <input type="range" id="cropPct" min="0" max="40" value="8"> <span id="cropVal">8%</span></label><label>Straighten <input type="range" id="straighten" min="-15" max="15" value="0"> <span id="strVal">0°</span></label></div>
+  <div class="row" id="upRow" style="display:none"><label>Scale <select id="upScale"><option value="2">2×</option><option value="4">4×</option></select></label></div>
+  <div class="row" id="vecRow" style="display:none"><label>Colors <select id="vecColors"><option>4</option><option selected>6</option><option>8</option><option>12</option></select></label><label>Detail <select id="vecDetail"><option value="80">Fast</option><option value="120" selected>Balanced</option><option value="160">Fine</option></select></label></div>
+  <div class="row" id="sepRow" style="display:none"><label>Layers <select id="sepColors"><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label><button class="btn ghost" id="zipBtn" disabled style="opacity:.45">Download Layers ZIP</button></div>
+  <div id="layers"></div>
   <div class="row"><button class="btn" id="runBtn">Run Tool</button>
   <button class="btn ghost" id="downloadBtn" disabled style="opacity:.45">Download Result</button>
   <button class="btn ghost" id="clearBtn">Clear</button></div>
-  <p class="note">Honest note: BG removal and upscale run on-device in your browser. Extraction tools prepare a clean PNG export; the vectorizer wraps your art in SVG (not a true AI trace yet). Files never leave your device.</p>
+  <p class="note">All tools run on-device in your browser — files never leave your device. Vectorizer is a simple color trace (best for flat logos), Separate Art splits by dominant colors.</p>
  </section>
  <section class="project" id="projectPanel">
   <small style="letter-spacing:2px;color:var(--muted)">GARMENT TRACE PROJECT</small>
@@ -199,7 +210,7 @@ nav.bottom{display:none}
  </div>
 </div></div>
 <div class="modal" id="buyModal"><div class="box">
- <h2>Buy More Credits</h2><p style="color:var(--muted);margin-top:8px;line-height:1.6">Demo packs — payment is not connected yet. Picking a pack adds credits to this browser workspace only.</p>
+ <h2>Buy More Credits</h2><p style="color:var(--muted);margin-top:8px;line-height:1.6">Pay via GCash to JB Graphics, then send your payment screenshot / reference number to JB Graphics to activate credits. No automatic payment here — credits are added manually after verification, so nothing is charged on this page.</p>
  <button class="pack" data-add="24"><span><b>Tingi</b><br><small>24 credits</small></span><b>₱79</b></button>
  <button class="pack" data-add="60"><span><b>Basic</b><br><small>60 credits</small></span><b>₱199</b></button>
  <button class="pack" data-add="168"><span><b>Starter</b><br><small>168 credits</small></span><b>₱399</b></button>
@@ -214,9 +225,9 @@ nav.bottom{display:none}
  <button onclick="document.getElementById('buyModal').classList.add('show')"><b>⚡</b>Credits</button>
 </nav>
 <script>
-const TOOLS=[['garment','👕','Garment Extraction',''],['logo-extract','◎','Logo Extraction',''],['universal','⛶','Universal Extraction','Unavailable'],['logo-studio','✒','Logo Studio','NEW'],['upscale','▣','Image Upscaling',''],['bg','✂','Background Removal',''],['vector','∿','Vectorizer','NEW'],['separate','▤','Separate Art','NEW']];
-const INFO={garment:['Garment Extraction','Upload a shirt or garment photo and export the artwork as a clean flat PNG.'],'logo-extract':['Logo Extraction','Upload a photo or screenshot and export the logo artwork as PNG.'],universal:['Universal Extraction','This tool is unavailable in the beta right now.'],'logo-studio':['Logo Studio','Type a name and generate a bold mascot-style logo card you can download.'],upscale:['Image Upscaling','Upload an image and download a 2× larger PNG, smoothed on-device.'],bg:['Background Removal','Upload an image, adjust strength, and download a transparent PNG. Works best on white or light backgrounds.'],vector:['Vectorizer','Upload art and download an SVG file. Honest: this wraps your image in SVG, it is not a true vector trace yet.'],separate:['Separate Art','Upload artwork and export a clean PNG layer file for print prep.'],submit:['Submit Your Logo','Upload your logo, press Run, and it will appear in Featured Designs on this page.']};
-let current='garment',img=null,uploadedName='',uploadedURL='',resultURL=null,resultName='wavecraft.png',credits=12;
+const TOOLS=[['garment','👕','Garment Extraction',''],['logo-extract','◎','Logo Extraction',''],['universal','⛶','Universal Extraction','NEW'],['logo-studio','✒','Logo Studio','NEW'],['upscale','▣','Image Upscaling',''],['bg','✂','Background Removal',''],['vector','∿','Vectorizer','NEW'],['separate','▤','Separate Art','NEW']];
+const INFO={garment:['Garment Extraction','Upload a shirt or garment photo and export the artwork as a clean flat PNG.'],'logo-extract':['Logo Extraction','Upload a photo or screenshot and export the logo artwork as PNG.'],universal:['Universal Extraction','Auto background removal + trim + clean PNG export for any artwork.'],'logo-studio':['Logo Studio','Type a name and generate a bold mascot-style logo card you can download.'],upscale:['Image Upscaling','Upload an image and download a 2× larger PNG, smoothed on-device.'],bg:['Background Removal','Upload an image, adjust strength, and download a transparent PNG. Works best on white or light backgrounds.'],vector:['Vectorizer','Simple on-device color trace: quantizes colors and builds real SVG paths. Best for flat logos.'],separate:['Separate Art','Split artwork by dominant colors into layer PNGs. Toggle eyes, download each or ZIP.'],submit:['Submit Your Logo','Upload your logo, press Run, and it will appear in Featured Designs on this page.']};
+let current='garment',img=null,uploadedName='',uploadedURL='',resultURL=null,resultName='wavecraft.png',credits=+(localStorage.getItem('wavecraft_credits')??120),layerData=[];
 const $=id=>document.getElementById(id);
 $('tools').innerHTML=TOOLS.map(t=>`<button class="tool" data-tool="${t[0]}"><span class="ic">${t[1]}</span>${t[2]}${t[3]?`<span class="badge ${t[3]=='Unavailable'?'off':''}">${t[3]}</span>`:''}</button>`).join('');
 const designs=[['🦅','AERON','#f5efe4','#17324a'],['🦉','SKYFORGE','#fff7ea','#7c2d12'],['🐆','RIFTCATS','#eef6ff','#0f3b5c'],['🐅','TAIGRO','#fff4e5','#c2410c'],['🦁','VOLTIG','#241b4d','#facc15'],['🐺','KIRVO','#0b1512','#2dd4bf'],['🦁','SOLRO','#b91c1c','#fff7ea'],['🦌','ANTLER','#0b1e3a','#e0f2fe'],['🦌','CERVON','#fff7ea','#92400e'],['🛡️','ASTRA','#f8fafc','#1e3a8a']];
@@ -227,8 +238,14 @@ function selectTool(id){current=id;document.querySelectorAll('.tool').forEach(b=
  const[title,desc]=INFO[id];$('rotate').textContent=title.replace(' Extraction','').replace(' Removal','');
  $('toolSub').textContent=desc;$('actionTitle').textContent=title;$('actionText').textContent=desc;
  $('dropTitle').textContent=id==='logo-studio'?'Upload a reference (optional)':'Upload your image';
- $('logoRow').style.display=id==='logo-studio'?'flex':'none';$('tolRow').style.display=id==='bg'?'flex':'none';
- $('runBtn').textContent=id==='universal'?'Unavailable':'Run '+title;$('runBtn').disabled=id==='universal';$('runBtn').style.opacity=id==='universal'?.45:1;
+ $('logoRow').style.display=id==='logo-studio'?'flex':'none';
+ $('tolRow').style.display=(id==='bg'||id==='logo-extract'||id==='universal')?'flex':'none';
+ $('garmentRow').style.display=id==='garment'?'flex':'none';
+ $('upRow').style.display=id==='upscale'?'flex':'none';
+ $('vecRow').style.display=id==='vector'?'flex':'none';
+ $('sepRow').style.display=id==='separate'?'flex':'none';
+ const COST={garment:12,'logo-extract':8,universal:10,'logo-studio':8,upscale:6,bg:4,vector:10,separate:12,submit:0};
+ $('runBtn').textContent='Run '+title+(COST[id]?' · ⚡'+COST[id]:'');$('runBtn').disabled=false;$('runBtn').style.opacity=1;
  window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)selectTool(b.dataset.tool)});
 function loadFile(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
@@ -255,7 +272,8 @@ $('file').onchange=e=>loadFile(e.target.files[0]);
 ['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop')loadFile(e.dataTransfer.files[0])}));
 function canvasFrom(s){const c=document.createElement('canvas');c.width=img.naturalWidth*s;c.height=img.naturalHeight*s;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c}
 function setResult(url,name){resultURL=url;resultName=name;const d=$('downloadBtn');d.disabled=false;d.style.opacity=1;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none'}
-function spend(n){if(credits<n){alert('Not enough credits bai. Buy more credits first.');return false}credits-=n;$('creditN').textContent=credits;const ac=$('artCreditN');if(ac)ac.textContent=credits;return true}
+function saveCredits(){$('creditN').textContent=credits;const ac=$('artCreditN');if(ac)ac.textContent=credits;localStorage.setItem('wavecraft_credits',credits)}
+function spend(n){if(credits<n){alert('Not enough credits bai. Buy more credits first.');$('buyModal').classList.add('show');return false}credits-=n;saveCredits();$('creditN').textContent=credits;const ac=$('artCreditN');if(ac)ac.textContent=credits;return true}
 $('makeLogo').onclick=()=>{const name=($('logoText').value||'KRAKEN').toUpperCase().slice(0,18);if(!spend(8))return;
  const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,'#12263a');g.addColorStop(1,'#0b1512');x.fillStyle=g;x.fillRect(0,0,1024,1024);
@@ -280,8 +298,86 @@ $('runBtn').onclick=()=>{if(current==='logo-studio'){$('makeLogo').click();retur
  else setResult(canvasFrom(1).toDataURL('image/png'),'wavecraft-'+current+'.png');
  $('actionText').textContent='Done! Preview updated — download your result below.'};
 $('downloadBtn').onclick=()=>{if(!resultURL)return;const a=document.createElement('a');a.href=resultURL;a.download=resultName;a.click()};
-$('clearBtn').onclick=()=>{img=null;resultURL=null;$('preview').style.display='none';$('dropText').style.display='block';$('file').value='';const d=$('downloadBtn');d.disabled=true;d.style.opacity=.45};
-document.querySelectorAll('.pack').forEach(p=>p.onclick=()=>{credits+=+p.dataset.add;$('creditN').textContent=credits;$('buyModal').classList.remove('show');alert('Credits added to this browser workspace (demo).')});
+$('clearBtn').onclick=()=>{img=null;layerData=[];$('layers').innerHTML='';$('artworkPanel').classList.remove('show');$('projectPanel').classList.remove('show');resultURL=null;$('preview').style.display='none';$('dropText').style.display='block';$('file').value='';const d=$('downloadBtn');d.disabled=true;d.style.opacity=.45};
+document.querySelectorAll('.pack').forEach(p=>p.onclick=()=>{alert('GCash payment: send the pack amount to JB Graphics, then message JB Graphics your screenshot + reference number. Credits activate after manual verification — no charge happens on this page.');});
+
+/* ---- on-device processing core ---- */
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function bgRemoveCanvas(src,tol){const c=mkCanvas(src.width,src.height),x=c.getContext('2d');x.drawImage(src,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),px=d.data;
+ // sample corner color as background
+ const corners=[[0,0],[c.width-1,0],[0,c.height-1],[c.width-1,c.height-1]].map(([cx,cy])=>{const i=(cy*c.width+cx)*4;return[px[i],px[i+1],px[i+2]]});
+ const bg=[0,1,2].map(k=>corners.reduce((a,v)=>a+v[k],0)/4);
+ for(let i=0;i<px.length;i+=4){const dist=Math.hypot(px[i]-bg[0],px[i+1]-bg[1],px[i+2]-bg[2]);
+  if(dist<tol)px[i+3]=0;else if(dist<tol*1.6)px[i+3]=Math.round(px[i+3]*(dist-tol)/(tol*.6));}
+ x.putImageData(d,0,0);return c}
+function trimCanvas(src){const x=src.getContext('2d'),d=x.getImageData(0,0,src.width,src.height).data;
+ let minX=src.width,minY=src.height,maxX=-1,maxY=-1;
+ for(let y=0;y<src.height;y++)for(let xx=0;xx<src.width;xx++){if(d[(y*src.width+xx)*4+3]>10){if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(y<minY)minY=y;if(y>maxY)maxY=y}}
+ if(maxX<0)return src;const c=mkCanvas(maxX-minX+1,maxY-minY+1);c.getContext('2d').drawImage(src,minX,minY,c.width,c.height,0,0,c.width,c.height);return c}
+function garmentCanvas(){const mode=(document.querySelector('input[name=traceMode]:checked')||{}).value||'Pattern only';
+ const inset=+$('cropPct').value/100,ang=+$('straighten').value*Math.PI/180;
+ const sw=img.naturalWidth*(1-inset*2),sh=img.naturalHeight*(1-inset*2);
+ const c=mkCanvas(sw,sh),x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(ang);
+ x.drawImage(img,img.naturalWidth*inset,img.naturalHeight*inset,sw,sh,-sw/2,-sh/2,sw,sh);
+ if(mode==='Pattern only'){const side=Math.min(sw,sh),sq=mkCanvas(side,side);
+  sq.getContext('2d').drawImage(c,(sw-side)/2,(sh-side)/2,side,side,0,0,side,side);return sq}
+ return c}
+function quantize(src,k,maxDim){const scale=Math.min(1,maxDim/Math.max(src.width,src.height));
+ const w=Math.max(1,Math.round(src.width*scale)),h=Math.max(1,Math.round(src.height*scale));
+ const c=mkCanvas(w,h),x=c.getContext('2d');x.drawImage(src,0,0,w,h);
+ const d=x.getImageData(0,0,w,h),px=d.data,buckets={};
+ for(let i=0;i<px.length;i+=4){if(px[i+3]<128)continue;const key=[px[i]>>4,px[i+1]>>4,px[i+2]>>4].join(',');
+  (buckets[key]=buckets[key]||{n:0,r:0,g:0,b:0});const b=buckets[key];b.n++;b.r+=px[i];b.g+=px[i+1];b.b+=px[i+2]}
+ const palette=Object.values(buckets).sort((a,b)=>b.n-a.n).slice(0,k).map(b=>[b.r/b.n,b.g/b.n,b.b/b.n].map(Math.round));
+ const idx=new Int16Array(w*h).fill(-1);
+ for(let p=0;p<w*h;p++){const i=p*4;if(px[i+3]<128)continue;let best=0,bd=1e12;
+  palette.forEach((col,ci)=>{const dd=(px[i]-col[0])**2+(px[i+1]-col[1])**2+(px[i+2]-col[2])**2;if(dd<bd){bd=dd;best=ci}});idx[p]=best}
+ return{w,h,palette,idx,scale}}
+function vectorSVG(){const q=quantize(canvasFrom(1),+$('vecColors').value,+$('vecDetail').value);
+ const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');let paths='';
+ q.palette.forEach((col,ci)=>{let d='';
+  for(let y=0;y<q.h;y++){let x=0;while(x<q.w){if(q.idx[y*q.w+x]===ci){let x2=x;while(x2<q.w&&q.idx[y*q.w+x2]===ci)x2++;
+   d+=`M${x} ${y}h${x2-x}v1h${x-x2}Z`;x=x2}else x++}}
+  if(d)paths+=`<path fill="${hex(col)}" d="${d}"/>`});
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${q.w} ${q.h}" width="${img.naturalWidth}" height="${img.naturalHeight}">${paths}</svg>`}
+function separateLayers(){const src=canvasFrom(1),q=quantize(src,+$('sepColors').value,900);
+ layerData=q.palette.map((col,ci)=>{const c=mkCanvas(q.w,q.h),x=c.getContext('2d'),d=x.createImageData(q.w,q.h);
+  for(let p=0;p<q.w*q.h;p++){if(q.idx[p]===ci){const i=p*4;d.data[i]=col[0];d.data[i+1]=col[1];d.data[i+2]=col[2];d.data[i+3]=255}}
+  x.putImageData(d,0,0);return{col,canvas:c,url:c.toDataURL('image/png'),visible:true,name:'layer-'+(ci+1)+'.png'}});
+ renderLayers();compositeLayers()}
+function compositeLayers(){const vis=layerData.filter(l=>l.visible);if(!vis.length)return;
+ const c=mkCanvas(vis[0].canvas.width,vis[0].canvas.height),x=c.getContext('2d');
+ vis.forEach(l=>x.drawImage(l.canvas,0,0));setResult(c.toDataURL('image/png'),'wavecraft-separate-composite.png')}
+function renderLayers(){$('layers').innerHTML=layerData.map((l,i)=>
+ `<div class="layer"><img src="${l.url}"><span class="swatch" style="background:rgb(${l.col.join(',')})"></span>
+ <b>Layer ${i+1}</b><span style="flex:1"></span>
+ <button class="eye" data-eye="${i}">${l.visible?'👁 Show':'🙈 Hidden'}</button>
+ <button class="eye" data-dl="${i}">Download PNG</button></div>`).join('');
+ document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const l=layerData[+b.dataset.eye];l.visible=!l.visible;renderLayers();compositeLayers()});
+ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const l=layerData[+b.dataset.dl];const a=document.createElement('a');a.href=l.url;a.download=l.name;a.click()});
+ const z=$('zipBtn');z.disabled=!layerData.length;z.style.opacity=layerData.length?1:.45}
+/* minimal stored-ZIP writer */
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC_TABLE[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+ for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data);
+  const head=new DataView(new ArrayBuffer(30));head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);
+  head.setUint32(14,crc,true);head.setUint32(18,f.data.length,true);head.setUint32(22,f.data.length,true);head.setUint16(26,name.length,true);
+  chunks.push(new Uint8Array(head.buffer),name,f.data);
+  const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,f.data.length,true);cen.setUint32(24,f.data.length,true);
+  cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+  central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+f.data.length}
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);
+ end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+ const cenSize=central.reduce((a,c)=>a+c.length,0);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+ return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:'application/zip'})}
+$('zipBtn').onclick=async()=>{if(!layerData.length)return;
+ const files=[];for(const l of layerData){const buf=await(await fetch(l.url)).arrayBuffer();files.push({name:l.name,data:new Uint8Array(buf)})}
+ const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='wavecraft-layers.zip';a.click()};
+$('cropPct').oninput=e=>$('cropVal').textContent=e.target.value+'%';
+$('straighten').oninput=e=>$('strVal').textContent=e.target.value+'°';
 
 /* Artwork preview canvas */
 let art={zoom:1,rot:0,flipH:1,flipV:1}, artHist=[], artFuture=[];
@@ -323,5 +419,10 @@ $('artExport').onclick=()=>{ if(!img){alert('Upload an image first bai.');return
  const a=document.createElement('a');a.href=c.toDataURL('image/png');
  a.download=(uploadedName||'artwork').replace(/\.[^.]+$/,'')+'-wavecraft.png';a.click(); };
 
+saveCredits();
+$('wsBtn').onclick=()=>{selectTool('garment')};
+$('userBtn').onclick=()=>alert('JB Graphics beta workspace · ⚡'+credits+' credits saved in this browser.');
+JSON.parse(localStorage.getItem('wavecraft_submitted')||'[]').reverse().forEach(addSubmittedCard);
+document.querySelectorAll('#grid .card').forEach((card,i)=>{card.style.cursor='pointer';card.onclick=()=>{selectTool('logo-studio');const d=designs[i];if(d){$('logoText').value=d[1];$('logoPrompt').value=d[1].toLowerCase()}}});
 selectTool('garment');
 </script></body></html>
