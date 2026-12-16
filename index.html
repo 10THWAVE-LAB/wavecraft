@@ -1,266 +1,185 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WaveCraft PRO — AI Design Workspace for Print Creators</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WaveCraft PRO — AI Design Workspace</title>
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#0b0b0a;color:#f5efe4;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;padding-bottom:76px}
-body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.wrap{max-width:1500px;margin:auto;padding:0 20px;position:relative}
-.announce{background:linear-gradient(90deg,#565a24,#7c7f3e,#565a24);text-align:center;padding:10px 40px;font-size:14px;position:relative}
-.announce button{position:absolute;right:10px;top:6px;background:none;border:0;color:#fff;font-size:18px}
-header{position:sticky;top:0;z-index:50;background:#0b0b0ae8;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;padding-top:env(safe-area-inset-top)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
-.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo sup{background:#a8ad5a;color:#111;font-size:10px;padding:2px 6px;border-radius:6px;vertical-align:super}
-nav.pill{display:none;gap:4px;background:#ffffff10;padding:5px;border-radius:999px}
-nav.pill a{padding:9px 18px;border-radius:999px;color:#cfc7b4}nav.pill a.active,nav.pill a:hover{background:#f5efe4;color:#111}
-.btn{background:#f5efe4;color:#141410;border:0;border-radius:999px;padding:13px 24px;font-weight:800;box-shadow:0 4px 0 #8a846f}
-.btn2{background:#1c1c19;color:#f5efe4;border:1px solid #ffffff33;border-radius:999px;padding:13px 24px;font-weight:700}
-section{padding:72px 0}.eyebrow{display:table;margin:0 auto 16px;text-transform:uppercase;letter-spacing:2px;font-size:12px;border:1px solid #ffffff2a;background:#171713;padding:7px 14px;border-radius:999px;color:#c9c2ab}
-h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-2px}h2{font-size:clamp(30px,5vw,52px);text-align:center;letter-spacing:-1.5px;line-height:1.08}
-h2 span,.grey{color:#9a9584}.sub{text-align:center;color:#b8b1a0;max-width:720px;margin:16px auto 36px;line-height:1.6}
-.hero{display:grid;gap:36px;align-items:center;padding-top:56px;position:relative}
-.hero:before{content:"";position:absolute;width:520px;height:520px;background:radial-gradient(circle,#7c7f3e55,transparent 65%);top:-120px;left:-120px;pointer-events:none}
-.rot{display:inline-block;border:2px dashed #a8ad5a;border-radius:10px;padding:0 12px;position:relative;color:#d6da9a;transition:opacity .3s}
-.rot:before,.rot:after{content:"";position:absolute;width:10px;height:10px;background:#f5efe4;border:2px solid #7c7f3e}
-.rot:before{left:-6px;top:-6px}.rot:after{right:-6px;bottom:-6px}
-.hero p{color:#b8b1a0;line-height:1.65;margin:22px 0;font-size:17px}.proof{margin-top:16px;color:#a8ad5a;font-weight:700}
-.card{background:#161613;border:1px solid #ffffff1f;border-radius:22px;padding:22px}
-.ba{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#222}
-.ba .layer{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,6vw,54px);font-weight:900;text-align:center;padding:20px}
-.ba .before{background:repeating-linear-gradient(45deg,#3a3a34,#3a3a34 14px,#2c2c27 14px,#2c2c27 28px);color:#8f8a7a;filter:blur(.6px)}
-.ba .after{background:linear-gradient(135deg,#7c7f3e,#20240f);color:#f5efe4;clip-path:inset(0 0 0 50%)}
-.ba input{position:absolute;inset:auto 0 14px 0;width:92%;margin:auto;left:0;right:0;accent-color:#f5efe4;z-index:3}
-.chip{position:absolute;top:12px;background:#000a;padding:5px 11px;border-radius:999px;font-size:12px;z-index:2}.chip.r{right:12px}.chip.l{left:12px}
-.thumbs{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.thumbs button{flex:1;min-width:64px;padding:12px 6px;border-radius:12px;background:#22221e;color:#cfc7b4;border:1px solid #ffffff22}
-.thumbs button.on{outline:2px solid #f5efe4;color:#fff}
-.grid3{display:grid;gap:18px}.media{aspect-ratio:16/10;border-radius:16px;display:grid;place-items:center;font-size:56px;margin-bottom:16px}
-.m1{background:linear-gradient(135deg,#7c7f3e,#171a08)}.m2{background:linear-gradient(135deg,#4a4d2a,#111)}.m3{background:linear-gradient(135deg,#2e3018,#7c7f3e)}
-.card h3{margin:8px 0}.card p{color:#b8b1a0;line-height:1.55}.cat{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#a8ad5a}
-.bigstate{font-size:clamp(30px,5.5vw,60px);font-weight:900;text-align:center;line-height:1.15;letter-spacing:-1.5px}
-.bigstate mark{background:none;color:#d6da9a;box-shadow:inset 0 -12px #7c7f3e88}
-.layers{display:grid;gap:22px}.samplepills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.samplepills button,.seg button{padding:10px 18px;border-radius:999px;background:#1d1d19;color:#cfc7b4;border:1px solid #ffffff26}
-.samplepills button.on,.seg button.on{background:#f5efe4;color:#111;font-weight:800}
-.preview{position:relative;aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 35%,#3d4022,#141410 70%);overflow:hidden}
-.piece{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;transition:opacity .25s;text-align:center;padding:20px}
-.lrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #ffffff1c;border-radius:14px;margin-bottom:10px;background:#1a1a16}
-.lrow.off{opacity:.45}.lrow .sw{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:20px}
-.lrow button{margin-left:auto;background:none;border:0;font-size:20px}
-.seg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:28px}
-.toolmedia{aspect-ratio:16/10;border-radius:14px;display:grid;place-items:center;font-size:44px;margin-bottom:14px;background:linear-gradient(90deg,#33332c 50%,#7c7f3e 50%)}
-.carousel{text-align:center}.stage{display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden}
-.logoitem{width:150px;height:150px;flex:0 0 auto;border-radius:26px;display:grid;place-items:center;font-size:52px;font-weight:900;opacity:.35;transform:scale(.78);transition:.35s;border:0;color:#111}
-.logoitem.on{opacity:1;transform:scale(1.12);width:190px;height:190px}
-.round{width:48px;height:48px;border-radius:50%;background:#1d1d19;color:#fff;border:1px solid #ffffff33;font-size:20px}
-.pricing{display:grid;gap:16px}.plan{position:relative}.plan.hot{border-color:#a8ad5a;box-shadow:0 0 40px #7c7f3e44}
-.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#a8ad5a;color:#111;font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;white-space:nowrap}
-.price{font-size:38px;font-weight:900;margin:10px 0}.credits{font-size:24px;font-weight:900;color:#d6da9a}
-.plan ul{list-style:none;padding:14px 0;color:#b8b1a0;line-height:2}.plan .btn{width:100%}
-.faqitem{border:1px solid #ffffff1f;border-radius:16px;margin-bottom:12px;background:#161613;overflow:hidden}
-.faqitem>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;color:#f5efe4;text-align:left;padding:20px;font-weight:800}
-.faqitem .plus{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid #ffffff33;display:grid;place-items:center;transition:.3s}
-.faqitem.open .plus{transform:rotate(45deg)}.faqitem .ans{display:none;padding:0 20px 20px;color:#b8b1a0;line-height:1.65}.faqitem.open .ans{display:block}
-.final{text-align:center;background:radial-gradient(circle,#7c7f3e44,transparent 65%),#151511;border:1px solid #ffffff1f;border-radius:28px;padding:56px 24px}
-footer{background:#141412;border:1px solid #ffffff1a;border-radius:28px;padding:38px 26px;margin-bottom:30px;overflow:hidden}
-.fgrid{display:grid;gap:28px}footer a{display:block;color:#b8b1a0;line-height:2.1}
-.watermark{font-size:clamp(52px,11vw,150px);font-weight:900;color:#ffffff10;text-align:center;line-height:.85;margin-top:30px;white-space:nowrap}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#11110fee;backdrop-filter:blur(12px);border-top:1px solid #ffffff22;display:flex;padding-bottom:env(safe-area-inset-bottom)}
-.bottomnav a{flex:1;text-align:center;padding:11px 2px;font-size:12px;color:#cfc7b4}.bottomnav b{display:block;font-size:19px}
-.modal{position:fixed;inset:0;z-index:100;background:#000c;backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}
-.modal.open{display:grid}.mbox{background:#f5efe4;color:#171713;border-radius:24px;max-width:860px;width:100%;display:grid;overflow:hidden;position:relative}
-.mleft{display:none;background:#151511;color:#f5efe4;padding:36px}.mright{padding:34px}.mright label{display:flex;gap:10px;margin:16px 0;line-height:1.45}
-.mright .btn{width:100%;background:#171713;color:#f5efe4}.mright .btn:disabled{opacity:.4}
-.x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:26px;z-index:2}
-.cookie{position:fixed;left:16px;bottom:92px;z-index:70;background:#1b1b17;border:1px solid #ffffff2a;border-radius:18px;padding:18px;max-width:340px;display:none}
-.cookie.show{display:block}.cookie p{color:#b8b1a0;line-height:1.5;margin-bottom:14px}
-@media(min-width:900px){body{padding-bottom:0}.bottomnav{display:none}nav.pill{display:flex}.hero{grid-template-columns:1.15fr .85fr}.grid3{grid-template-columns:repeat(3,1fr)}.layers{grid-template-columns:.85fr 1.15fr}.pricing{grid-template-columns:repeat(5,1fr)}.fgrid{grid-template-columns:1.4fr 1fr 1fr}.mbox{grid-template-columns:1.1fr .9fr}.mleft{display:block}section{padding:110px 0}.cookie{bottom:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0c0b;--panel:#141413;--panel2:#1b1b19;--line:#2a2a27;--cream:#f5efe4;--muted:#a49d90;--lime:#c9f73a}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+.app{display:grid;grid-template-columns:300px 1fr 340px;min-height:100vh}
+aside.left{background:#101010;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px;padding:4px 8px 18px}.logo span{color:var(--lime)}.logo sup{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.ws{display:flex;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:800;letter-spacing:1px;font-size:13px;margin-bottom:10px}
+.tool{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;border-radius:10px;color:#d8d2c6;font-size:15px}
+.tool:hover{background:#1e1e1c}.tool.active{background:#26261f;color:#fff;outline:1px solid #3a3a30}
+.tool .ic{width:22px;text-align:center}
+.badge{margin-left:auto;font-size:10px;font-weight:800;background:#2e331f;color:var(--lime);padding:4px 8px;border-radius:20px}
+.badge.off{background:#2a2a28;color:#999}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.credits{border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;letter-spacing:2px;font-size:13px;color:var(--muted)}.credits b{color:#fff;font-size:16px}
+.buy{background:var(--cream);color:#111;border-radius:12px;padding:15px;font-weight:800}
+.user{display:flex;gap:10px;align-items:center;padding:8px}.avatar{width:36px;height:36px;border-radius:50%;background:#2563eb;display:grid;place-items:center;font-weight:800}
+main{padding:22px 34px 90px;background-image:radial-gradient(#2b2b28 1px,transparent 1px);background-size:26px 26px;min-width:0}
+.announce{background:var(--lime);color:#172006;border-radius:40px;padding:13px 44px 13px 20px;text-align:center;font-size:14px;position:relative;margin-bottom:34px}
+.announce button{position:absolute;right:16px;top:10px;color:#172006;font-size:18px}
+.beta{display:inline-flex;gap:10px;align-items:center;background:#151514;border:1px solid var(--line);border-radius:40px;padding:8px 18px 8px 8px;font-size:14px;color:var(--muted)}
+.beta .faces{display:flex}.beta .faces i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;border:2px solid #151514;margin-left:-6px}.beta .faces i:first-child{margin:0}
+.beta b{color:var(--lime)}
+h1{font-size:clamp(44px,5.2vw,76px);line-height:1.02;letter-spacing:-2px;margin:26px 0 8px;font-weight:900}
+.dash{display:inline-block;border:1.5px dashed #6b6b62;padding:2px 18px 8px;position:relative;margin-top:10px;min-width:280px}
+.dash:before,.dash:after{content:"";position:absolute;width:9px;height:9px;background:var(--cream)}
+.dash:before{left:-5px;top:-5px}.dash:after{right:-5px;bottom:-5px}
+.sub{color:var(--muted);max-width:640px;line-height:1.6;margin:18px 0 26px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.quick button{background:linear-gradient(#242422,#171716);border:1px solid #33332e;border-bottom:4px solid #000;border-radius:16px;padding:20px 10px;font-weight:900;letter-spacing:1px}
+.quick button:hover{border-color:var(--lime)}
+.drop{border:1px solid #33332e;background:repeating-linear-gradient(135deg,#101010 0 14px,#131311 14px 28px);border-radius:28px;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
+.drop.over{border-color:var(--lime)}
+.upic{width:70px;height:70px;border-radius:18px;background:#242422;display:grid;place-items:center;font-size:30px;margin:0 auto 16px}
+.drop h2{font-size:30px}.drop p{color:var(--muted)}.drop u{cursor:pointer;color:var(--cream)}.drop small{letter-spacing:2px;color:#777}
+#preview{max-width:100%;max-height:420px;border-radius:16px;display:none;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:20px}
+.panel p{color:var(--muted);line-height:1.6;font-size:14px;margin-top:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{background:var(--lime);color:#172006;font-weight:900;border-radius:12px;padding:13px 20px}
+.btn.ghost{background:#242422;color:var(--cream);border:1px solid #3a3a34}
+input[type=text]{background:#0f0f0e;border:1px solid #3a3a34;color:#fff;border-radius:12px;padding:13px 16px;font:inherit;flex:1;min-width:200px}
+input[type=range]{accent-color:var(--lime)}
+.note{font-size:12px;color:#888;margin-top:12px;line-height:1.5}
+aside.right{background:#101010;border-left:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+aside.right h2{font-size:19px}aside.right>p{color:var(--muted);font-size:13px;margin:6px 0 18px;line-height:1.5}
+.studiobtn{width:100%;background:#242422;border:1px solid #3a3a34;border-radius:12px;padding:15px;font-weight:700;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{aspect-ratio:1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;letter-spacing:1px;overflow:hidden}
+.card .art{font-size:52px;line-height:1}.card small{font-size:10px;opacity:.75;letter-spacing:2px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:50;padding:18px}
+.modal.show{display:grid}.box{background:#171716;border:1px solid #3a3a34;border-radius:22px;padding:28px;max-width:520px;width:100%}
+.pack{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;width:100%;text-align:left}
+.pack:hover{border-color:var(--lime)}
+nav.bottom{display:none}
+@media(max-width:1100px){.app{grid-template-columns:250px 1fr}aside.right{display:none}}
+@media(max-width:760px){
+ .app{display:block}aside.left{display:none}main{padding:16px 16px 40px}
+ .quick{grid-template-columns:1fr}.drop{min-height:340px}h1{font-size:44px}.dash{min-width:200px}
+ aside.right{display:block;position:static;height:auto;border-left:none;border-top:1px solid var(--line);padding-bottom:120px}
+ nav.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(16,16,16,.96);border-top:1px solid var(--line);padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around}
+ nav.bottom button{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px;align-items:center}nav.bottom button b{font-size:19px}
+}
 </style></head><body>
-<div class="announce" id="announce">🎉 Launch promo — bonus credits on every pack this week <button aria-label="Dismiss" onclick="announce.remove()">✕</button></div>
-<header><div class="wrap hbar"><a class="logo" href="#top">WaveCraft <sup>PRO</sup></a>
-<nav class="pill" id="topnav"><a href="#how">How It Works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-<button class="btn" onclick="openModal()">Sign in</button></div></header>
-
-<main class="wrap" id="top">
-<section class="hero"><div>
-<span class="eyebrow">AI design workspace</span>
-<h1>Make more with <span class="rot" id="rot">garment extraction</span></h1>
-<p>Drop in a shirt photo, a sketch, or a blurry logo. WaveCraft pulls out clean, flat artwork you can print — export PNG, SVG, or layered files, ready for sublimation and DTF.</p>
-<button class="btn" onclick="openModal()">Open workspace →</button>
-<p style="margin:12px 0 0;font-size:14px">No subscription. Credits never expire.</p>
-<div class="proof">★ Trusted by 11,000+ print creatives</div></div>
-<div class="card"><div class="ba" id="ba">
-<span class="chip l">Original</span><span class="chip r">WaveCraft</span>
-<div class="layer before" id="baBefore">👕<br>WRINKLED<br>PHOTO</div>
-<div class="layer after" id="baAfter">🦅<br>CLEAN ART<br>READY TO PRINT</div>
-<input type="range" min="0" max="100" value="50" aria-label="Before after slider" id="baRange"></div>
-<div class="thumbs" id="thumbs"></div></div></section>
-
-<section id="how"><span class="eyebrow">How it works</span><h2>Photo in. <span>Print file out.</span></h2>
-<p class="sub">Three steps, no tracing by hand.</p><div class="grid3">
-<div class="card"><div class="media m1">📸</div><div class="cat">Step 1</div><h3>Upload anything</h3><p>A garment photo, printed art, sketch, or low-res logo from a customer chat.</p></div>
-<div class="card"><div class="media m2">✒️</div><div class="cat">Step 2</div><h3>AI rebuilds it flat</h3><p>Wrinkles, shadows and background are removed. Lines are redrawn as clean vector paths.</p></div>
-<div class="card"><div class="media m3">🖨️</div><div class="cat">Step 3</div><h3>Export &amp; print</h3><p>Download transparent PNG, editable SVG, or layered PSD — sized for your press.</p></div>
-</div></section>
-
-<section><span class="eyebrow">Why WaveCraft</span>
-<p class="bigstate">Your customer's blurry screenshot becomes <mark>artwork you can actually sell.</mark></p>
-<p class="sub">Editable, layered exports mean you can recolor, resize and reuse every design — not just print it once.</p></section>
-
-<section id="examples"><span class="eyebrow">Separate art</span><h2>Every layer, <span>on its own.</span></h2>
-<p class="sub">Split one design into editable layers. Tap the eye to show or hide each piece — try it.</p>
-<div class="layers"><div>
-<h3 style="font-size:26px">Layer demo</h3><p style="color:#b8b1a0;line-height:1.6;margin-top:10px">Pick a sample, then toggle layers to see how the artwork is separated for editing.</p>
-<div class="samplepills" id="samples"></div>
-<button class="btn" onclick="openModal()">Try with my design →</button></div>
-<div><div class="preview" id="preview"></div><div id="layerList" style="margin-top:16px"></div></div></div></section>
-
-<section><span class="eyebrow">Workspace tools</span><h2>One workspace, <span>every tool.</span></h2>
-<p class="sub">Extraction, creation, and export — without jumping between apps.</p>
-<div class="seg" id="toolSeg" role="tablist"></div><div class="grid3" id="toolGrid"></div></section>
-
-<section><span class="eyebrow">Logo studio</span><h2>Logos from <span>one sentence.</span></h2>
-<p class="sub">Type an idea, get print-ready logo options in seconds.</p>
-<div class="carousel"><div class="stage"><button class="round" onclick="moveLogo(-1)" aria-label="Previous">‹</button>
-<div class="stage" id="logoStage" style="flex:1"></div>
-<button class="round" onclick="moveLogo(1)" aria-label="Next">›</button></div>
-<p id="logoCap" style="margin:20px 0 6px;font-weight:700"></p><p id="logoCount" style="color:#9a9584"></p>
-<button class="btn2" id="pauseBtn" onclick="togglePause()" style="margin-top:14px">⏸ Pause</button></div></section>
-
-<section id="pricing"><span class="eyebrow">Pricing</span><h2>Credits, <span>not subscriptions.</span></h2>
-<p class="sub">Buy once, use anytime. Credits never expire.</p>
-<div class="seg" id="curSeg"><button class="on" data-cur="PHP">₱ PHP</button><button data-cur="USD">$ USD</button></div>
-<p class="sub" id="curNote" style="margin-top:-14px">Pay locally via QR / e-wallet.</p>
-<div class="pricing" id="plans"></div>
-<div class="grid3" style="margin-top:22px"><div class="card"><h3>Credits per output</h3><p>New logo — 8 credits<br>Logo variation — 6 credits<br>1K extraction — 12 credits<br>Higher resolution uses more.</p></div>
-<div class="card"><h3>How payment works</h3><p>One-time packs only. No auto-renew, no hidden monthly charge. Failed runs are refunded in credits.</p></div>
-<div class="card"><h3>Your files</h3><p>Exports are yours to sell and print. Uploads are kept for 3 days, then auto-deleted.</p></div></div></section>
-
-<section><span class="eyebrow">Loved by printers</span><h2>Made for <span>real shops.</span></h2><p class="sub"></p>
-<div class="grid3"><div class="card"><div style="font-size:22px">★★★★★</div><p style="margin:14px 0">“Customer sent a photo of an old shirt. Ten minutes later I had clean art and a paid order.”</p><b>Layout artist, Ormoc</b></div>
-<div class="card"><h3 style="font-size:40px">4</h3><p>export formats — PNG, SVG, PSD, ZIP</p><h3 style="font-size:40px;margin-top:18px">3 days</h3><p>file retention, then auto-delete</p></div>
-<div class="card"><h3>Workflow</h3><p>📥 Input: photo, sketch, logo<br>🎨 Output: flat, layered art<br>🚀 Delivery: print-ready files</p></div></div></section>
-
-<section id="faq"><span class="eyebrow">FAQ</span><h2>Questions, <span>answered.</span></h2><p class="sub"></p><div id="faqList"></div></section>
-
-<section><div class="final"><h2>Ready to print <span>better art?</span></h2>
-<p class="sub">Open the workspace and turn your next customer photo into a design.</p>
-<button class="btn" onclick="openModal()">Open workspace →</button>
-<a class="btn2" href="#pricing" style="display:inline-block;margin-left:10px">See pricing</a></div></section>
+<div class="app">
+<aside class="left">
+ <div class="logo">WAVE<span>CRAFT</span><sup> PRO</sup></div>
+ <div class="ws">▭ WORKSPACE <span>⌄</span></div>
+ <div id="tools"></div>
+ <div class="sidefoot">
+  <button class="tool" data-tool="submit"><span class="ic">▣</span>Submit Your Logo</button>
+  <div class="credits">⚡ <b id="creditN">12</b> CREDITS</div>
+  <button class="buy" onclick="document.getElementById('buyModal').classList.add('show')">Buy More Credits</button>
+  <div class="user"><div class="avatar">J</div><div><b>JB Graphics</b><br><small style="color:var(--muted)">Beta workspace</small></div><span style="margin-left:auto">⌄</span></div>
+ </div>
+</aside>
+<main>
+ <div class="announce" id="announce"><b>Separate Art is here.</b> Turn one design into clean layers and export a layered file. <button onclick="document.getElementById('announce').remove()">×</button></div>
+ <div class="beta"><span class="faces"><i style="background:#2563eb">J</i><i style="background:#0ea5e9">🌊</i><i style="background:#7c3aed">🦑</i><i style="background:#dc2626">🔥</i></span><b>11,523+</b> Creatives using the Beta</div>
+ <h1>Make more with<br><span class="dash" id="rotate">Image</span></h1>
+ <p class="sub" id="toolSub"></p>
+ <div class="quick">
+  <button data-tool="logo-studio">✒ LOGO STUDIO</button>
+  <button data-tool="upscale">▣ IMAGE UPSCALE</button>
+  <button data-tool="bg">✂ BG REMOVER</button>
+ </div>
+ <div class="drop" id="drop">
+  <img id="preview" alt="Uploaded preview">
+  <div id="dropText"><div class="upic">⇪</div><h2 id="dropTitle">Upload your image</h2>
+  <p style="margin:10px 0">Drag it here, or <u id="browse">browse files ↗</u></p><small>PNG · JPG · WEBP</small></div>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+ </div>
+ <section class="panel">
+  <h3 id="actionTitle"></h3><p id="actionText"></p>
+  <div class="row" id="logoRow" style="display:none"><input type="text" id="logoText" placeholder="Type logo name, e.g. KRAKEN" maxlength="18"><button class="btn" id="makeLogo">Generate Logo</button></div>
+  <div class="row" id="tolRow" style="display:none"><label>Removal strength <input type="range" id="tol" min="10" max="120" value="55"></label></div>
+  <div class="row"><button class="btn" id="runBtn">Run Tool</button>
+  <button class="btn ghost" id="downloadBtn" disabled style="opacity:.45">Download Result</button>
+  <button class="btn ghost" id="clearBtn">Clear</button></div>
+  <p class="note">Honest note: BG removal and upscale run on-device in your browser. Extraction tools prepare a clean PNG export; the vectorizer wraps your art in SVG (not a true AI trace yet). Files never leave your device.</p>
+ </section>
 </main>
-
-<div class="wrap"><footer><div class="fgrid">
-<div><div class="logo">WaveCraft <sup>PRO</sup></div><p style="color:#b8b1a0;line-height:1.6;margin:14px 0">AI design workspace for print and sublimation creators.</p><p style="color:#9a9584">📘 Facebook &nbsp; 🎵 TikTok &nbsp; ▶️ YouTube soon</p></div>
-<div><b>Resources</b><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="#" onclick="showCookie();return false">Cookie settings</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
-<div><b>Company</b><a href="#" onclick="openModal();return false">Workspace</a><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#top">Support</a></div></div>
-<p style="color:#9a9584;margin-top:26px">© 2026 WaveCraft PRO. All artwork on this page is original placeholder art.</p>
-<div class="watermark">WAVECRAFT</div></footer></div>
-
-<nav class="bottomnav"><a href="#top"><b>🏠</b>Home</a><a href="#how"><b>🛠️</b>How</a><a href="#examples"><b>🎨</b>Examples</a><a href="#pricing"><b>💳</b>Pricing</a><a href="#faq"><b>❓</b>FAQ</a></nav>
-
-<div class="cookie" id="cookie"><b>Cookies</b><p>We use essential cookies to keep you signed in, and optional ones to improve WaveCraft.</p>
-<button class="btn" onclick="setCookie('all')">Accept all</button> <button class="btn2" onclick="setCookie('essential')">Essential only</button></div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Sign in"><div class="mbox">
-<button class="x" onclick="closeModal()" aria-label="Close">✕</button>
-<div class="mleft"><div class="logo">WaveCraft <sup>PRO</sup></div>
-<p style="line-height:2;margin-top:24px">✓ Clean art from any photo<br>✓ Layered, editable exports<br>✓ Credits that never expire</p>
-<div style="font-size:90px;margin-top:30px">🦅🎨🖨️</div></div>
-<div class="mright"><h3 style="font-size:28px">Welcome back</h3><p style="color:#6b6656;margin-top:8px">Sign in to open your workspace.</p>
-<label><input type="checkbox" id="human"> I am human</label>
-<label><input type="checkbox" id="terms"> I agree to the Terms and Privacy Policy</label>
-<button class="btn" id="googleBtn" disabled onclick="alert('Demo sign-in — connect Google to go live.')">Continue with Google</button>
-<p style="color:#6b6656;font-size:13px;margin-top:14px">Demo page: sign-in is not connected yet.</p></div></div></div>
-
+<aside class="right" id="designs">
+ <h2>Featured Designs</h2><p>Sample designs made with WaveCraft.</p>
+ <button class="studiobtn" data-tool="logo-studio">Logo Studio</button>
+ <p>A starting point for your next logo.</p>
+ <div class="grid" id="grid"></div>
+</aside>
+</div>
+<div class="modal" id="buyModal"><div class="box">
+ <h2>Buy More Credits</h2><p style="color:var(--muted);margin-top:8px;line-height:1.6">Demo packs — payment is not connected yet. Picking a pack adds credits to this browser workspace only.</p>
+ <button class="pack" data-add="24"><span><b>Tingi</b><br><small>24 credits</small></span><b>₱79</b></button>
+ <button class="pack" data-add="60"><span><b>Basic</b><br><small>60 credits</small></span><b>₱199</b></button>
+ <button class="pack" data-add="168"><span><b>Starter</b><br><small>168 credits</small></span><b>₱399</b></button>
+ <button class="pack" data-add="288"><span><b>Pro ⭐</b><br><small>288 credits</small></span><b>₱649</b></button>
+ <div class="row"><button class="btn ghost" onclick="document.getElementById('buyModal').classList.remove('show')">Close</button></div>
+</div></div>
+<nav class="bottom">
+ <button onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button>
+ <button data-tool="logo-studio"><b>✒</b>Logo</button>
+ <button onclick="document.getElementById('file').click()"><b>⇪</b>Upload</button>
+ <button onclick="document.getElementById('designs').scrollIntoView({behavior:'smooth'})"><b>▦</b>Designs</button>
+ <button onclick="document.getElementById('buyModal').classList.add('show')"><b>⚡</b>Credits</button>
+</nav>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* rotating hero phrase */
-const phrases=['garment extraction','logo extraction','logo studio','upscaling','background removal','vectorizing','layered PSD'];
-let pi=0;setInterval(()=>{const r=$('#rot');r.style.opacity=0;setTimeout(()=>{pi=(pi+1)%phrases.length;r.textContent=phrases[pi];r.style.opacity=1},300)},2600);
-/* before/after */
-const examples=[['👕','🦅','Shirt art'],['🧢','⭐','Cap logo'],['🏀','🔥','Team print'],['🌸','🌺','Floral']];
-let ex=0;const thumbs=$('#thumbs');
-examples.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e[2];b.onclick=()=>setEx(i);thumbs.appendChild(b)});
-function setEx(i){ex=i;$('#baBefore').innerHTML=examples[i][0]+'<br>WRINKLED<br>PHOTO';$('#baAfter').innerHTML=examples[i][1]+'<br>CLEAN ART<br>READY TO PRINT';[...thumbs.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
-setEx(0);
-const range=$('#baRange');function sweep(v){range.value=v;$('#baAfter').style.clipPath=`inset(0 0 0 ${v}%)`}
-range.oninput=()=>sweep(range.value);
-let dir=1,pos=50,auto=setInterval(()=>{pos+=dir*1.4;if(pos>88||pos<12)dir*=-1;sweep(pos)},40);
-$('#ba').addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
-/* layer demo */
-const samples=[
-{name:'Eagle badge',layers:[['Title','🏆','#7c7f3e','CHAMPION'],['Eagle','🦅','#a8ad5a','🦅'],['Wings','🪽','#565a24','🪽 🪽'],['Base','🛡️','#33332c','★ ★ ★']]},
-{name:'Sunset ride',layers:[['Title','🌅','#b5762a','RIDE FREE'],['Sun','☀️','#d6a13a','☀️'],['Bike','🏍️','#7c7f3e','🏍️'],['Road','🛣️','#33332c','〰〰〰']]},
-{name:'Kraken',layers:[['Title','🐙','#3a6b7c','KRAKEN'],['Monster','🦑','#4a7c8c','🦑'],['Waves','🌊','#2a4a5a','🌊🌊🌊'],['Base','⚓','#33332c','⚓']]}];
-let curSample=0;const sBox=$('#samples');
-samples.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>setSample(i);sBox.appendChild(b)});
-function setSample(i){curSample=i;[...sBox.children].forEach((b,j)=>b.classList.toggle('on',j===i));
-const pv=$('#preview'),ll=$('#layerList');pv.innerHTML='';ll.innerHTML='';
-samples[i].layers.forEach((L,j)=>{const d=document.createElement('div');d.className='piece';d.id='piece'+j;
-d.style.fontSize=j===1?'110px':j===0?'34px':'54px';d.style.transform=`translateY(${(j-1.5)*56}px)`;d.textContent=L[3];pv.appendChild(d);
-const row=document.createElement('div');row.className='lrow';
-row.innerHTML=`<span class="sw" style="background:${L[2]}">${L[1]}</span><b>${L[0]}</b><button aria-label="Toggle ${L[0]}">👁️</button>`;
-row.querySelector('button').onclick=e=>{const p=$('#piece'+j),off=p.style.opacity==='0';p.style.opacity=off?'1':'0';row.classList.toggle('off',!off);e.target.textContent=off?'👁️':'🙈'};
-ll.appendChild(row)})}
-setSample(0);
-/* tool tabs */
-const tools={'Extraction':[['👕','Garment extraction','Flat art from shirt photos'],['🏷️','Logo extraction','Recover logos from prints'],['✂️','Universal extraction','Any artwork, any surface']],
-'Create & Edit':[['🎨','Logo studio','Logos from text or sketch'],['🧹','Background remover','Clean transparent cutouts'],['🌈','Color separator','Split art by ink color']],
-'Enhance & Export':[['🔍','Image upscaling','Sharper, bigger, print-safe'],['✒️','Vectorizer','Raster to editable SVG'],['🧩','Separate art','Layered PSD in one click']]};
-const seg=$('#toolSeg');
-Object.keys(tools).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');
-b.onclick=()=>setTools(k);seg.appendChild(b);if(!i)setTools(k)});
-function setTools(k){[...seg.children].forEach(b=>b.classList.toggle('on',b.textContent===k));
-$('#toolGrid').innerHTML=tools[k].map(t=>`<div class="card"><div class="toolmedia">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('')}
-/* logo carousel */
-const logos=[['🦅','Eagle badge','Bold'],['🐙','Kraken mark','Mascot'],['🌴','Island vibes','Retro'],['⚡','Volt studio','Minimal'],['🦁','Lion crest','Vintage'],['🌸','Bloom shop','Soft'],['🚀','Rocket labs','Tech']];
-const colors=['#d6da9a','#a8d6da','#f2d492','#f5efe4','#e8b4a0','#f2c4ce','#b4c8e8'];
-let li=0,paused=false;
-function renderLogos(){const st=$('#logoStage');st.innerHTML='';
-[-1,0,1].forEach(o=>{const idx=(li+o+logos.length)%logos.length;const b=document.createElement('button');
-b.className='logoitem'+(o===0?' on':'');b.style.background=colors[idx];b.textContent=logos[idx][0];
-b.onclick=()=>{li=idx;renderLogos()};st.appendChild(b)});
-$('#logoCap').textContent=logos[li][1]+' · '+logos[li][2];$('#logoCount').textContent=(li+1)+' / '+logos.length}
-function moveLogo(d){li=(li+d+logos.length)%logos.length;renderLogos()}
-function togglePause(){paused=!paused;$('#pauseBtn').textContent=paused?'▶ Play':'⏸ Pause'}
-setInterval(()=>{if(!paused)moveLogo(1)},3200);renderLogos();
-/* pricing */
-const plans=[['Tingi',79,null,24,'Try it out',''],['Basic',199,3.49,60,'Small orders',''],['Starter',399,7.49,168,'Regular printing',''],
-['Pro',649,11.99,288,'Busy shops','Recommended'],['Elite',1099,20.99,528,'High volume','Best value']];
-let cur='PHP';
-function renderPlans(){$('#plans').innerHTML=plans.map(p=>{
-const price=cur==='USD'&&p[2]?'$'+p[2]:'₱'+p[1];
-return `<div class="card plan ${p[5]?'hot':''}">${p[5]?`<span class="badge">${p[5]}</span>`:''}
-<div class="cat">${p[0]}</div><div class="price">${price}</div><p>one-time</p>
-<div class="credits">${p[3]} credits</div><p>${p[4]}</p>
-<ul><li>✓ up to ${Math.floor(p[3]/8)} logos</li><li>✓ up to ${Math.floor(p[3]/6)} variations</li><li>✓ up to ${Math.floor(p[3]/12)} extractions</li><li>✓ PNG / SVG / PSD</li></ul>
-<button class="btn" onclick="openModal()">Sign in to buy</button></div>`}).join('');
-$('#curNote').textContent=cur==='PHP'?'Pay locally via QR / e-wallet. Tingi pack is PHP-only.':'Pay by card. Tingi pack stays in PHP.'}
-$$('#curSeg button').forEach(b=>b.onclick=()=>{cur=b.dataset.cur;$$('#curSeg button').forEach(x=>x.classList.toggle('on',x===b));renderPlans()});
-renderPlans();
-/* FAQ */
-const faqs=[['What can WaveCraft extract?','Garment photos, printed artwork, logos, and sketches — rebuilt as flat, editable art.'],
-['How do I start?','Sign in, upload a photo, pick a tool, and export. Most jobs finish in under a minute.'],
-['Can I edit the logo after?','Yes. SVG and layered PSD exports stay fully editable in your design software.'],
-['What formats can I upload and download?','Upload JPG, PNG, or WebP. Download transparent PNG, SVG, layered PSD, or a ZIP of everything.'],
-['How do credits work?','Each output costs credits (logo 8, variation 6, extraction 12). Credits never expire and there is no subscription.'],
-['What if a run fails?','Failed runs are automatically refunded in credits.'],
-['How long are my files kept?','Uploads auto-delete after 3 days. Your downloads are yours forever.'],
-['Is the art mine to sell?','Yes — exports are yours to print and sell.']];
-$('#faqList').innerHTML=faqs.map(f=>`<div class="faqitem"><button>${f[0]}<span class="plus">+</span></button><div class="ans">${f[1]}</div></div>`).join('');
-$$('.faqitem>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
-/* modal + cookie */
-function openModal(){$('#modal').classList.add('open')}
-function closeModal(){$('#modal').classList.remove('open')}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-const gate=()=>{$('#googleBtn').disabled=!($('#human').checked&&$('#terms').checked)};
-$('#human').onchange=gate;$('#terms').onchange=gate;
-function showCookie(){$('#cookie').classList.add('show')}
-function setCookie(v){localStorage.setItem('wc-cookie',v);$('#cookie').classList.remove('show')}
-if(!localStorage.getItem('wc-cookie'))setTimeout(showCookie,1200);
-/* scrollspy */
-const secs=['how','examples','pricing','faq'];
-addEventListener('scroll',()=>{let curSec='';secs.forEach(id=>{const el=document.getElementById(id);
-if(el&&el.getBoundingClientRect().top<220)curSec=id});
-$$('#topnav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+curSec))},{passive:true});
+const TOOLS=[['garment','👕','Garment Extraction',''],['logo-extract','◎','Logo Extraction',''],['universal','⛶','Universal Extraction','Unavailable'],['logo-studio','✒','Logo Studio','NEW'],['upscale','▣','Image Upscaling',''],['bg','✂','Background Removal',''],['vector','∿','Vectorizer','NEW'],['separate','▤','Separate Art','NEW']];
+const INFO={garment:['Garment Extraction','Upload a shirt or garment photo and export the artwork as a clean flat PNG.'],'logo-extract':['Logo Extraction','Upload a photo or screenshot and export the logo artwork as PNG.'],universal:['Universal Extraction','This tool is unavailable in the beta right now.'],'logo-studio':['Logo Studio','Type a name and generate a bold mascot-style logo card you can download.'],upscale:['Image Upscaling','Upload an image and download a 2× larger PNG, smoothed on-device.'],bg:['Background Removal','Upload an image, adjust strength, and download a transparent PNG. Works best on white or light backgrounds.'],vector:['Vectorizer','Upload art and download an SVG file. Honest: this wraps your image in SVG, it is not a true vector trace yet.'],separate:['Separate Art','Upload artwork and export a clean PNG layer file for print prep.'],submit:['Submit Your Logo','Upload your logo, press Run, and it will appear in Featured Designs on this page.']};
+let current='garment',img=null,resultURL=null,resultName='wavecraft.png',credits=12;
+const $=id=>document.getElementById(id);
+$('tools').innerHTML=TOOLS.map(t=>`<button class="tool" data-tool="${t[0]}"><span class="ic">${t[1]}</span>${t[2]}${t[3]?`<span class="badge ${t[3]=='Unavailable'?'off':''}">${t[3]}</span>`:''}</button>`).join('');
+const designs=[['🦅','AERON','#f5efe4','#17324a'],['🦉','SKYFORGE','#fff7ea','#7c2d12'],['🐆','RIFTCATS','#eef6ff','#0f3b5c'],['🐅','TAIGRO','#fff4e5','#c2410c'],['🦁','VOLTIG','#241b4d','#facc15'],['🐺','KIRVO','#0b1512','#2dd4bf'],['🦁','SOLRO','#b91c1c','#fff7ea'],['🦌','ANTLER','#0b1e3a','#e0f2fe'],['🦌','CERVON','#fff7ea','#92400e'],['🛡️','ASTRA','#f8fafc','#1e3a8a']];
+$('grid').innerHTML=designs.map(d=>`<div class="card" style="background:${d[2]};color:${d[3]}"><div class="art">${d[0]}</div>${d[1]}<small>LOGO</small></div>`).join('');
+const words=['Image','Garment Art','Logo Studio','Upscaling','BG Removal','Vector Art','Separate Art'];let wi=0;
+setInterval(()=>{if(!img){wi=(wi+1)%words.length;$('rotate').textContent=words[wi]}},2600);
+function selectTool(id){current=id;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===id));
+ const[title,desc]=INFO[id];$('rotate').textContent=title.replace(' Extraction','').replace(' Removal','');
+ $('toolSub').textContent=desc;$('actionTitle').textContent=title;$('actionText').textContent=desc;
+ $('dropTitle').textContent=id==='logo-studio'?'Upload a reference (optional)':'Upload your image';
+ $('logoRow').style.display=id==='logo-studio'?'flex':'none';$('tolRow').style.display=id==='bg'?'flex':'none';
+ $('runBtn').textContent=id==='universal'?'Unavailable':'Run '+title;$('runBtn').disabled=id==='universal';$('runBtn').style.opacity=id==='universal'?.45:1;
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)selectTool(b.dataset.tool)});
+function loadFile(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{img=im;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none';
+ $('actionText').textContent='Loaded '+f.name+' ('+im.naturalWidth+'×'+im.naturalHeight+'). Press Run Tool.'};im.src=url;}
+$('browse').onclick=()=>$('file').click();
+$('drop').onclick=e=>{if(e.target.id!=='preview')$('file').click()};
+$('file').onchange=e=>loadFile(e.target.files[0]);
+['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop')loadFile(e.dataTransfer.files[0])}));
+function canvasFrom(s){const c=document.createElement('canvas');c.width=img.naturalWidth*s;c.height=img.naturalHeight*s;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c}
+function setResult(url,name){resultURL=url;resultName=name;const d=$('downloadBtn');d.disabled=false;d.style.opacity=1;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none'}
+function spend(n){if(credits<n){alert('Not enough credits bai. Buy more credits first.');return false}credits-=n;$('creditN').textContent=credits;return true}
+$('makeLogo').onclick=()=>{const name=($('logoText').value||'KRAKEN').toUpperCase().slice(0,18);if(!spend(8))return;
+ const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,'#12263a');g.addColorStop(1,'#0b1512');x.fillStyle=g;x.fillRect(0,0,1024,1024);
+ x.font='340px serif';x.textAlign='center';x.fillText('🦑',512,470);
+ x.fillStyle='#f5efe4';x.font='900 110px system-ui';x.fillText(name,512,680);
+ x.fillStyle='#c9f73a';x.font='700 44px system-ui';x.fillText('EST. 2026',512,760);
+ setResult(c.toDataURL('image/png'),name.toLowerCase()+'-logo.png');$('actionText').textContent='Logo generated. Download your PNG below.'};
+$('runBtn').onclick=()=>{if(current==='logo-studio'){$('makeLogo').click();return}
+ if(!img){alert('Upload an image first bai.');$('file').click();return}
+ if(current==='submit'){const card=document.createElement('div');card.className='card';card.style.background='#f5efe4';
+  card.innerHTML='<img src="'+$('preview').src+'" style="width:100%;height:100%;object-fit:contain">';
+  $('grid').prepend(card);$('actionText').textContent='Submitted! Your logo is now in Featured Designs.';return}
+ if(!spend(current==='bg'?4:current==='upscale'?6:12))return;
+ if(current==='upscale'){setResult(canvasFrom(2).toDataURL('image/png'),'wavecraft-upscaled-2x.png')}
+ else if(current==='bg'){const c=canvasFrom(1),x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),tol=+$('tol').value;
+  for(let i=0;i<d.data.length;i+=4){const r=d.data[i],g=d.data[i+1],b=d.data[i+2];
+   if(r>255-tol&&g>255-tol&&b>255-tol)d.data[i+3]=0;else if(r>220&&g>220&&b>220)d.data[i+3]=Math.min(d.data[i+3],120)}
+  x.putImageData(d,0,0);setResult(c.toDataURL('image/png'),'wavecraft-transparent.png')}
+ else if(current==='vector'){const c=canvasFrom(1),png=c.toDataURL('image/png');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+c.width+'" height="'+c.height+'"><image href="'+png+'" width="'+c.width+'" height="'+c.height+'"/></svg>';
+  setResult(URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),'wavecraft-vector.svg')}
+ else setResult(canvasFrom(1).toDataURL('image/png'),'wavecraft-'+current+'.png');
+ $('actionText').textContent='Done! Preview updated — download your result below.'};
+$('downloadBtn').onclick=()=>{if(!resultURL)return;const a=document.createElement('a');a.href=resultURL;a.download=resultName;a.click()};
+$('clearBtn').onclick=()=>{img=null;resultURL=null;$('preview').style.display='none';$('dropText').style.display='block';$('file').value='';const d=$('downloadBtn');d.disabled=true;d.style.opacity=.45};
+document.querySelectorAll('.pack').forEach(p=>p.onclick=()=>{credits+=+p.dataset.add;$('creditN').textContent=credits;$('buyModal').classList.remove('show');alert('Credits added to this browser workspace (demo).')});
+selectTool('garment');
 </script></body></html>
