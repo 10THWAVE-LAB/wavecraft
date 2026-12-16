@@ -58,6 +58,24 @@ aside.right h2{font-size:19px}aside.right>p{color:var(--muted);font-size:13px;ma
 .pack{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;width:100%;text-align:left}
 .pack:hover{border-color:var(--lime)}
 nav.bottom{display:none}
+.tracebox{max-width:640px}
+.tracehead{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.filechip{display:flex;gap:12px;align-items:center;background:#101010;border:1px solid var(--line);border-radius:14px;padding:12px;margin:18px 0}
+.filechip img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#222}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.5px;margin:18px 0 8px;color:var(--muted)}
+.field input{width:100%}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modecard{border:1px solid #3a3a34;border-radius:16px;padding:18px;cursor:pointer;background:#101010}
+.modecard:has(input:checked){border-color:var(--lime);background:#1a1f10}
+.modecard input{accent-color:var(--lime);margin-bottom:10px}
+.modecard b{display:block;margin-bottom:6px}.modecard span{color:var(--muted);font-size:13px;line-height:1.5}
+.tracefoot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.project{display:none;border:1px solid #4a5520;background:linear-gradient(#1a1f10,#141413);border-radius:20px;padding:22px;margin-top:20px}
+.project.show{display:block}
+.project .meta{display:flex;gap:16px;align-items:center;margin-top:14px}
+.project img{width:92px;height:92px;object-fit:cover;border-radius:14px}
+.pill{display:inline-block;background:#2e331f;color:var(--lime);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:800;margin-top:8px}
+@media(max-width:560px){.modegrid{grid-template-columns:1fr}}
 @media(max-width:1100px){.app{grid-template-columns:250px 1fr}aside.right{display:none}}
 @media(max-width:760px){
  .app{display:block}aside.left{display:none}main{padding:16px 16px 40px}
@@ -104,6 +122,15 @@ nav.bottom{display:none}
   <button class="btn ghost" id="clearBtn">Clear</button></div>
   <p class="note">Honest note: BG removal and upscale run on-device in your browser. Extraction tools prepare a clean PNG export; the vectorizer wraps your art in SVG (not a true AI trace yet). Files never leave your device.</p>
  </section>
+ <section class="project" id="projectPanel">
+  <small style="letter-spacing:2px;color:var(--muted)">GARMENT TRACE PROJECT</small>
+  <h2 id="projName" style="margin-top:6px">Untitled Design</h2>
+  <div class="meta"><img id="projThumb" alt="Project thumbnail"><div>
+   <div id="projFile" style="color:var(--muted)"></div>
+   <span class="pill" id="projMode">Pattern only</span>
+   <p style="color:var(--muted);margin-top:10px;line-height:1.6">Project created. Press <b style="color:#fff">Run Garment Extraction</b> below to export your clean PNG.</p>
+  </div></div>
+ </section>
 </main>
 <aside class="right" id="designs">
  <h2>Featured Designs</h2><p>Sample designs made with WaveCraft.</p>
@@ -112,6 +139,25 @@ nav.bottom{display:none}
  <div class="grid" id="grid"></div>
 </aside>
 </div>
+<div class="modal" id="traceModal"><div class="box tracebox">
+ <div class="tracehead"><div><small style="letter-spacing:2px;color:var(--lime);font-weight:800">GARMENT EXTRACTION</small>
+ <h2 style="font-size:32px;margin-top:6px">Garment Trace</h2>
+ <p style="color:var(--muted);margin-top:8px;line-height:1.6">Set up your extraction project before we trace the artwork.</p></div>
+ <button onclick="closeTrace()" style="font-size:22px">×</button></div>
+ <div class="filechip"><img id="traceThumb" alt=""><div><b id="traceFile">image.png</b><br><small id="traceSize" style="color:var(--muted)"></small></div></div>
+ <div class="field"><label for="projectName">Project name</label>
+ <input type="text" id="projectName" value="Untitled Design" maxlength="60"></div>
+ <div class="field"><label>Extraction mode</label>
+ <div class="modegrid">
+  <label class="modecard"><input type="radio" name="traceMode" value="Pattern only" checked><b>Pattern only</b><span>Extract the repeating pattern / main artwork only, clean and flat.</span></label>
+  <label class="modecard"><input type="radio" name="traceMode" value="Keep all artwork"><b>Keep all artwork</b><span>Keep every print, logo, and detail found on the garment.</span></label>
+ </div></div>
+ <div class="tracefoot">
+  <button class="btn ghost" onclick="closeTrace()">← Back</button>
+  <span style="display:flex;gap:12px"><button class="btn ghost" onclick="cancelTrace()">Cancel</button>
+  <button class="btn" id="createProject">Create Project</button></span>
+ </div>
+</div></div>
 <div class="modal" id="buyModal"><div class="box">
  <h2>Buy More Credits</h2><p style="color:var(--muted);margin-top:8px;line-height:1.6">Demo packs — payment is not connected yet. Picking a pack adds credits to this browser workspace only.</p>
  <button class="pack" data-add="24"><span><b>Tingi</b><br><small>24 credits</small></span><b>₱79</b></button>
@@ -130,7 +176,7 @@ nav.bottom{display:none}
 <script>
 const TOOLS=[['garment','👕','Garment Extraction',''],['logo-extract','◎','Logo Extraction',''],['universal','⛶','Universal Extraction','Unavailable'],['logo-studio','✒','Logo Studio','NEW'],['upscale','▣','Image Upscaling',''],['bg','✂','Background Removal',''],['vector','∿','Vectorizer','NEW'],['separate','▤','Separate Art','NEW']];
 const INFO={garment:['Garment Extraction','Upload a shirt or garment photo and export the artwork as a clean flat PNG.'],'logo-extract':['Logo Extraction','Upload a photo or screenshot and export the logo artwork as PNG.'],universal:['Universal Extraction','This tool is unavailable in the beta right now.'],'logo-studio':['Logo Studio','Type a name and generate a bold mascot-style logo card you can download.'],upscale:['Image Upscaling','Upload an image and download a 2× larger PNG, smoothed on-device.'],bg:['Background Removal','Upload an image, adjust strength, and download a transparent PNG. Works best on white or light backgrounds.'],vector:['Vectorizer','Upload art and download an SVG file. Honest: this wraps your image in SVG, it is not a true vector trace yet.'],separate:['Separate Art','Upload artwork and export a clean PNG layer file for print prep.'],submit:['Submit Your Logo','Upload your logo, press Run, and it will appear in Featured Designs on this page.']};
-let current='garment',img=null,resultURL=null,resultName='wavecraft.png',credits=12;
+let current='garment',img=null,uploadedName='',uploadedURL='',resultURL=null,resultName='wavecraft.png',credits=12;
 const $=id=>document.getElementById(id);
 $('tools').innerHTML=TOOLS.map(t=>`<button class="tool" data-tool="${t[0]}"><span class="ic">${t[1]}</span>${t[2]}${t[3]?`<span class="badge ${t[3]=='Unavailable'?'off':''}">${t[3]}</span>`:''}</button>`).join('');
 const designs=[['🦅','AERON','#f5efe4','#17324a'],['🦉','SKYFORGE','#fff7ea','#7c2d12'],['🐆','RIFTCATS','#eef6ff','#0f3b5c'],['🐅','TAIGRO','#fff4e5','#c2410c'],['🦁','VOLTIG','#241b4d','#facc15'],['🐺','KIRVO','#0b1512','#2dd4bf'],['🦁','SOLRO','#b91c1c','#fff7ea'],['🦌','ANTLER','#0b1e3a','#e0f2fe'],['🦌','CERVON','#fff7ea','#92400e'],['🛡️','ASTRA','#f8fafc','#1e3a8a']];
@@ -146,8 +192,23 @@ function selectTool(id){current=id;document.querySelectorAll('.tool').forEach(b=
  window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)selectTool(b.dataset.tool)});
 function loadFile(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{img=im;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none';
- $('actionText').textContent='Loaded '+f.name+' ('+im.naturalWidth+'×'+im.naturalHeight+'). Press Run Tool.'};im.src=url;}
+ im.onload=()=>{img=im;uploadedName=f.name;uploadedURL=url;$('preview').src=url;$('preview').style.display='block';$('dropText').style.display='none';
+ $('actionText').textContent='Loaded '+f.name+' ('+im.naturalWidth+'×'+im.naturalHeight+'). Press Run Tool.';
+ if(current==='garment'){ $('traceFile').textContent=f.name; $('traceThumb').src=url;
+  $('traceSize').textContent=im.naturalWidth+'×'+im.naturalHeight+' · '+(f.size/1024).toFixed(0)+' KB';
+  if(!$('projectName').value.trim())$('projectName').value='Untitled Design';
+  $('traceModal').classList.add('show'); }};im.src=url;}
+function closeTrace(){$('traceModal').classList.remove('show')}
+function cancelTrace(){closeTrace();$('clearBtn').click();$('projectPanel').classList.remove('show')}
+$('createProject').onclick=()=>{const name=$('projectName').value.trim()||'Untitled Design';
+ const mode=document.querySelector('input[name=traceMode]:checked').value;
+ $('projName').textContent=name;$('projFile').textContent=uploadedName;$('projMode').textContent=mode;$('projThumb').src=uploadedURL;
+ $('projectPanel').classList.add('show');closeTrace();
+ $('actionTitle').textContent='Garment Trace — '+name;
+ $('actionText').textContent='Project ready ('+mode+'). Press Run Garment Extraction to export.';
+ $('projectPanel').scrollIntoView({behavior:'smooth',block:'center'});};
+$('traceModal').addEventListener('click',e=>{if(e.target.id==='traceModal')closeTrace()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTrace()});
 $('browse').onclick=()=>$('file').click();
 $('drop').onclick=e=>{if(e.target.id!=='preview')$('file').click()};
 $('file').onchange=e=>loadFile(e.target.files[0]);
